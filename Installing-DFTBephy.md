@@ -1,4 +1,4 @@
-# Prerequisites
+## Prerequisites
 
 - numpy and scipy
 - [dftb+](https://github.com/dftbplus/dftbplus)
@@ -6,7 +6,7 @@
 - setuptools (`pip install setuptools`)
 - cython (`pip install Cython`)
 
-# Installation
+## Installation
 
 - Pull / download latest version from github.
 - Run `python setup.py build_ext --inplace` in the terminal to build faster routines.
