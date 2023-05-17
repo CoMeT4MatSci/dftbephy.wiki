@@ -7,19 +7,6 @@ For more information see our article:
 > [full-text access](https://rdcu.be/da2KC)
 
 
-# Prerequisites
-
-- numpy and scipy
-- [dftb+](https://github.com/dftbplus/dftbplus)
-- [phonopy](https://github.com/phonopy/phonopy) (`conda install -c conda-forge phonopy`)
-- setuptools (`pip install setuptools`)
-- cython (`pip install Cython`)
-
-# Installation
-
-- Pull / download latest version from github.
-- Run `python setup.py build_ext --inplace` in the terminal to build faster routines.
-
 # Running calculations
 
 - Starting point for all dftBephy calculations is a finished phonopy calculation of the force constants (e.g. FORCE_SETS and phonopy_disp.yaml).
