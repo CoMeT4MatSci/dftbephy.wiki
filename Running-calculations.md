@@ -1,4 +1,4 @@
-- Starting point for all dftBephy calculations is a finished phonopy calculation of the force constants (e.g. FORCE_SETS and phonopy_disp.yaml).
-- The working directory should contain a dftb_in.hsd file, which reads the geometry from geo.gen (will be written by dftBephy) and contains the option `WriteHS = Yes` (to be used by dftBephy). The directory may also contain charges.bin from a previous SCC run.
+- Starting point for all DFTBephy calculations is a finished phonopy calculation of the force constants (e.g. FORCE_SETS and phonopy_disp.yaml).
+- The working directory should contain a dftb_in.hsd file, which reads the geometry from geo.gen (will be written by DFTBephy) and contains the option `WriteHS = Yes` (to be used by DFTBephy). The directory may also contain charges.bin from a previous SCC run.
 - See the examples/ directory for more details. (It's recommended to copy one of the examples and adapt it to your needs.)
 - A detailed information about DFTBephy input (dftbephy_in.hsd) can be found [here][dftbephyinput].
