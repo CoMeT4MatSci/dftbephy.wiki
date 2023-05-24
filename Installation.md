@@ -6,7 +6,7 @@
 - setuptools (`pip install setuptools`)
 - cython (`pip install Cython`)
 
-## Installation
+## Installing DFTBephy
 
 - Pull / download latest version from github.
 - Run `python setup.py build_ext --inplace` in the terminal to build faster routines.
