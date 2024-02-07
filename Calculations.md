@@ -112,9 +112,45 @@ Once the calculation is done, the EPC elements will be saved in el-ph-Nq200-K-ba
 
 <img src="https://github.com/CoMeT4MatSci/dftbephy/assets/83028058/d99111db-befb-41b9-90e5-d85134dd9a6b" alt="geo" height="300">
 <caption>
-<p>Figure 3: Contour plots of electron–phonon couplings.
+<p>Figure 3: Contour plots of electron–phonon couplings. k-vector corresponding to 0.1 eV above the Fermi energy is chosen for electrons.
 <caption>
 
+### Relaxation-Time Calculations
+
+DFTBephy uses the self-energy relaxation-time approximation (SERTA) for calculating the scattering rates. 
+One can add the following block to dftbephy_in.hsd for calculating relaxation times.  
+
+```
+   RelaxationTimes = SERTA {
+        qpoints = Mesh {
+            npoints = 200 200 1                   # size of q-point mesh (nq x nq x 1)
+            refinement = 10                       # factor by which the q-points are scaled
+        }
+        kpoints = Mesh {
+            npoints = 16 16 1
+            refinement = 20                       # k-point scaling value is always larger than q-point scaling value
+            shift = 0.32283333 0.64566667 0.0
+        }
+      Efermi [eV] = -4.6585
+      mu [eV] = { 0.1 }                           # chemical potential relative to Efermi                   
+      sigma [eV] = 0.003  
+      temperature [eV] = 0.0259
+   }
+
+```
+
+For relaxation-time calculations, we need [dftbephy-relaxationtimes-mpi.py][dftbephy-rt] script, which can be executed as follows.
+```
+python dftbephy-relaxationtimes-mpi.py > out-rt &disown
+```
+
+The inverse lifetimes will be saved in relaxation-times-fine-mpi-bandsel.hdf5 file in `working_dir`. One can use 
+[Graphene-RelaxationTimes.ipynb][NB:graphene-RT] for relaxation-time plots. 
+
+<img src="https://github.com/CoMeT4MatSci/dftbephy/assets/83028058/fc2edd7f-25e2-48c2-95a8-c18737aaf064" alt="geo" height="300">
+<caption>
+<p>Figure 4: Inverse lifetimes at 300 K as a function of energy relative to the conduction-band minimum E_C. The chemical potential is 0.1 eV above the Fermi energy. 
+<caption>
 
 ***
 
@@ -137,7 +173,7 @@ Once the calculation is done, the EPC elements will be saved in el-ph-Nq200-K-ba
    [dftbephy-epc]: <https://github.com/CoMeT4MatSci/dftbephy/blob/master/scripts/dftbephy-epc.py>
    [NB:graphene-EPC]: <https://github.com/CoMeT4MatSci/dftbephy/blob/master/notebooks/Graphene-EPC.ipynb>
    [dftbephy-rt]: <https://github.com/CoMeT4MatSci/dftbephy/blob/master/scripts/dftbephy-relaxationtimes-mpi.py> 
- 
+   [NB:graphene-RT]:<https://github.com/CoMeT4MatSci/dftbephy/blob/master/notebooks/Graphene-RelaxationTimes.ipynb>
    [perfectGR]: <https://dftbplus-recipes.readthedocs.io/en/latest/defect/carbon2d-elec.html#perfect-graphene>
    
    [HSDgithub]: <https://github.com/dftbplus/hsd-python>
